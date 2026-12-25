@@ -1,0 +1,127 @@
+/**
+ * Visuna — Aperture Surface Utilities (effects.css)
+ * ---------------------------------------------------------------------------
+ * 单色展厅的表面纪律：
+ * - 画布：纯色平涂；不用径向渐变/噪点/光斑/装饰阴影。
+ * - 导航与侧栏：扁平面 + 1px 发丝线，不用毛玻璃与浮动胶囊。
+ * - 内容卡片：白/深灰实底 + 1px 发丝线 + 2–4px 直角；阴影仅留给真正浮起的浮层/模态。
+ * - 影像：直角画框、方向性可读性遮罩；颜色交给摄影本身。
+ * - 信号色（朱砂橙）只出现在小面积指示点、序号与焦点。
+ */
+
+/* =========================================================================
+   1. 扁平 chrome（顶栏 / 侧栏 / 面板 / 浮层 / 影像标签）
+   ========================================================================= */
+
+.glass-header {
+  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.glass-sidebar {
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+}
+
+.glass-panel {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+}
+
+.glass-nav {
+  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.glass-popover {
+  background-color: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow-overlay);
+}
+
+/* 影像上的小标签：黑色直角标签，不使用毛玻璃胶囊 */
+.glass-badge {
+  background-color: rgba(10, 10, 10, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--on-media);
+}
+
+.glass-backdrop {
+  background-color: rgba(6, 6, 6, 0.58);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+[data-mode="dark"] .glass-backdrop,
+.dark .glass-backdrop {
+  background-color: rgba(0, 0, 0, 0.68);
+}
+
+/* 浮层与模态专用表面 — 唯一保留明显投影的两类表面 */
+.surface-overlay {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow-overlay);
+}
+
+.surface-modal {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-modal);
+}
+
+/* =========================================================================
+   2. 卡片 / 影像框（无悬浮光效、无重投影）
+   ========================================================================= */
+
+.surface-atelier {
+  box-shadow: none;
+}
+
+.fx-card-interactive {
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.fx-card-interactive:hover {
+  border-color: color-mix(in srgb, var(--foreground) 38%, var(--border));
+}
+
+.fx-optical-frame {
+  position: relative;
+}
+
+.fx-optical-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 8%, transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* =========================================================================
+   3. 影像文字可读性遮罩（唯一允许的渐变：只作用于照片之上）
+   ========================================================================= */
+
+.fx-scrim-editorial {
+  background: linear-gradient(
+    to top,
+    rgba(8, 8, 8, 0.84) 0%,
+    rgba(8, 8, 8, 0.36) 32%,
+    rgba(8, 8, 8, 0) 64%
+  );
+}
+
+.fx-hero-scrim {
+  background:
+    linear-gradient(90deg, rgba(6, 6, 6, 0.9) 0%, rgba(6, 6, 6, 0.66) 34%, rgba(6, 6, 6, 0.12) 68%, rgba(6, 6, 6, 0.04) 100%),
+    linear-gradient(0deg, rgba(6, 6, 6, 0.74) 0%, rgba(6, 6, 6, 0) 46%);
+}

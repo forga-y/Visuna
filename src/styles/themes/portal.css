@@ -1,0 +1,266 @@
+/**
+ * Visuna — Signature Pigment Token System (portal.css)
+ * ---------------------------------------------------------------------------
+ * 拒绝平庸黑灰单色，建立如美术馆策展与典藏画册般的色彩 Token 体系：
+ * - 默认签名主色系 [cyanotype]：普鲁士氰版蓝 (#1A3459) × 朱砂印泥红 (#C23B22) × 冰川青釉展台 (#E8EEF2)
+ * - 可选展厅色系 [celadon]：宋瓷松烟青 (#21423B) × 琥珀赭石 (#B86B2B) × 天青雾面展台 (#E6EFEA)
+ * - 可选展厅色系 [burgundy]：威尼斯酒红 (#4A1D2B) × 古铜金赭 (#A87B32) × 蔷薇棉灰展台 (#F2E9E7)
+ *
+ * 每套色系独立校准 Light（明室画廊）与 Dark（暗房审片）两组 WCAG AA+ 语义令牌。
+ */
+
+:root,
+[data-surface="portal"] {
+  color-scheme: light;
+
+  /* 1. Canvas & Tonal Exhibition Surfaces (60% Alabaster + 30% Glacier Mineral Wash) */
+  --background: #f7f6f2;
+  --foreground: #16263f;
+  --card: #ffffff;
+  --card-foreground: #16263f;
+  --popover: #ffffff;
+  --popover-foreground: #16263f;
+
+  /* 2. Signature Designer Ink & Accent (Prussian Cyanotype Blue + Cinnabar Seal) */
+  --primary: #1a3459;
+  --primary-foreground: #f8fafc;
+  --primary-hover: #112440;
+  --brand: #c23b22;
+  --brand-strong: #a32c16;
+
+  /* 3. Atmospheric Mineral Plinths */
+  --secondary: #e8eef2;
+  --secondary-foreground: #16263f;
+  --secondary-hover: #dde5ec;
+  --muted: #e1e8ee;
+  --muted-foreground: #50637d;
+  --accent: #e8eef2;
+  --accent-foreground: #16263f;
+
+  /* 4. Rich Colophon Dark Surface (Deep Midnight Prussian Ink, NOT dead black) */
+  --footer-bg: #102038;
+  --footer-fg: #f3f6fa;
+  --footer-muted: rgba(235, 241, 248, 0.62);
+  --footer-accent: #e57a61;
+  --footer-border: rgba(235, 241, 248, 0.14);
+
+  /* 5. States */
+  --destructive: #ad2a20;
+  --destructive-foreground: #ffffff;
+  --success: #2f6b53;
+  --success-foreground: #ffffff;
+  --warning: #9c6621;
+  --warning-foreground: #ffffff;
+
+  /* 6. Indigo-Tinted Architectural Hairlines */
+  --border: rgba(22, 38, 63, 0.13);
+  --border-subtle: rgba(22, 38, 63, 0.07);
+  --input: #ffffff;
+  --ring: #1a3459;
+  --focus-ring: #c23b22;
+  --radius: 0.125rem;
+
+  /* 7. Flat Chrome & Shadows */
+  --glass-bg: rgba(247, 246, 242, 0.9);
+  --glass-bg-strong: #f7f6f2;
+  --glass-border: rgba(22, 38, 63, 0.13);
+  --glass-stroke: rgba(22, 38, 63, 0.13);
+  --glass-highlight: rgba(255, 255, 255, 0);
+  --sidebar-bg: #f7f6f2;
+
+  --shadow-soft: 0 1px 3px rgba(22, 38, 63, 0.04);
+  --shadow-card: 0 1px 3px rgba(22, 38, 63, 0.04);
+  --shadow-card-hover: 0 20px 46px -24px rgba(22, 38, 63, 0.2);
+  --shadow-hero: none;
+  --shadow-overlay: 0 20px 52px -20px rgba(22, 38, 63, 0.22), 0 2px 6px rgba(22, 38, 63, 0.05);
+  --shadow-modal: 0 32px 92px -28px rgba(16, 32, 56, 0.34);
+
+  /* 8. Selection & Media */
+  --badge-glow: rgba(194, 59, 34, 0.16);
+  --selection-bg: #1a3459;
+  --selection-text: #ffffff;
+  --on-media: #ffffff;
+  --on-media-muted: rgba(255, 255, 255, 0.76);
+  --scrim: #0c1829;
+}
+
+/* =========================================================================
+   可选展厅色系 B：[celadon] 宋瓷天青与琥珀赭石
+   ========================================================================= */
+[data-surface="portal"][data-palette="celadon"] {
+  --background: #f5f6f2;
+  --foreground: #1a2e29;
+  --card: #fdfdfb;
+  --card-foreground: #1a2e29;
+  --popover: #fdfdfb;
+  --popover-foreground: #1a2e29;
+
+  --primary: #21423b;
+  --primary-foreground: #f6f8f5;
+  --primary-hover: #17302a;
+  --brand: #b86228;
+  --brand-strong: #944d1d;
+
+  --secondary: #e5eee9;
+  --secondary-foreground: #1a2e29;
+  --secondary-hover: #d9e5de;
+  --muted: #dce6e0;
+  --muted-foreground: #4c645c;
+  --accent: #e5eee9;
+  --accent-foreground: #1a2e29;
+
+  --footer-bg: #132823;
+  --footer-fg: #f3f7f4;
+  --footer-muted: rgba(232, 242, 236, 0.62);
+  --footer-accent: #e1955c;
+  --footer-border: rgba(232, 242, 236, 0.14);
+
+  --border: rgba(26, 46, 41, 0.13);
+  --border-subtle: rgba(26, 46, 41, 0.07);
+  --ring: #21423b;
+  --focus-ring: #b86228;
+  --glass-bg: rgba(245, 246, 242, 0.9);
+  --selection-bg: #21423b;
+}
+
+/* =========================================================================
+   可选展厅色系 C：[burgundy] 威尼斯酒红与古铜金赭
+   ========================================================================= */
+[data-surface="portal"][data-palette="burgundy"] {
+  --background: #f9f5f3;
+  --foreground: #2e1720;
+  --card: #fffdfc;
+  --card-foreground: #2e1720;
+  --popover: #fffdfc;
+  --popover-foreground: #2e1720;
+
+  --primary: #521f2e;
+  --primary-foreground: #fcf8f7;
+  --primary-hover: #3d1622;
+  --brand: #a8732a;
+  --brand-strong: #87591c;
+
+  --secondary: #f2e8e6;
+  --secondary-foreground: #2e1720;
+  --secondary-hover: #e8dad7;
+  --muted: #eadcd9;
+  --muted-foreground: #6e525a;
+  --accent: #f2e8e6;
+  --accent-foreground: #2e1720;
+
+  --footer-bg: #281119;
+  --footer-fg: #faf4f2;
+  --footer-muted: rgba(248, 236, 233, 0.62);
+  --footer-accent: #d9a75f;
+  --footer-border: rgba(248, 236, 233, 0.14);
+
+  --border: rgba(46, 23, 32, 0.13);
+  --border-subtle: rgba(46, 23, 32, 0.07);
+  --ring: #521f2e;
+  --focus-ring: #a8732a;
+  --glass-bg: rgba(249, 245, 243, 0.9);
+  --selection-bg: #521f2e;
+}
+
+/* =========================================================================
+   暗房模式：Silver Cyanotype Darkroom（普鲁士蓝夜暗房）
+   ========================================================================= */
+:root.dark:not([data-surface="admin"]),
+[data-surface="portal"].dark,
+[data-surface="portal"][data-mode="dark"] {
+  color-scheme: dark;
+
+  --background: #0c1524;
+  --foreground: #edf2f7;
+  --card: #122036;
+  --card-foreground: #edf2f7;
+  --popover: #172740;
+  --popover-foreground: #edf2f7;
+
+  --primary: #ede3cf;
+  --primary-foreground: #0f1f36;
+  --primary-hover: #dfd2b8;
+  --brand: #e87255;
+  --brand-strong: #f49178;
+
+  --secondary: #162640;
+  --secondary-foreground: #edf2f7;
+  --secondary-hover: #1e3252;
+  --muted: #132238;
+  --muted-foreground: #96aac4;
+  --accent: #1b2f4d;
+  --accent-foreground: #edf2f7;
+
+  --footer-bg: #080f1a;
+  --footer-fg: #edf2f7;
+  --footer-muted: rgba(237, 242, 247, 0.58);
+  --footer-accent: #f49178;
+  --footer-border: rgba(237, 242, 247, 0.12);
+
+  --destructive: #f08076;
+  --destructive-foreground: #0c1524;
+  --success: #6ec495;
+  --success-foreground: #0c1524;
+  --warning: #e6b86a;
+  --warning-foreground: #0c1524;
+
+  --border: rgba(237, 242, 247, 0.14);
+  --border-subtle: rgba(237, 242, 247, 0.075);
+  --input: #111e33;
+  --ring: #ede3cf;
+  --focus-ring: #f49178;
+  --radius: 0.125rem;
+
+  --glass-bg: rgba(12, 21, 36, 0.88);
+  --glass-bg-strong: #0c1524;
+  --glass-border: rgba(237, 242, 247, 0.14);
+  --glass-stroke: rgba(237, 242, 247, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0);
+  --sidebar-bg: #0c1524;
+
+  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.36);
+  --shadow-card-hover: 0 18px 46px -20px rgba(0, 0, 0, 0.78);
+  --shadow-hero: none;
+  --shadow-overlay: 0 22px 58px -20px rgba(0, 0, 0, 0.82), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-modal: 0 32px 92px -28px rgba(0, 0, 0, 0.92);
+
+  --badge-glow: rgba(232, 114, 85, 0.22);
+  --selection-bg: #ede3cf;
+  --selection-text: #0c1524;
+  --on-media: #ffffff;
+  --on-media-muted: rgba(255, 255, 255, 0.74);
+  --scrim: #060b14;
+}
+
+/* 暗房模式 × 宋瓷天青 */
+[data-surface="portal"][data-mode="dark"][data-palette="celadon"],
+[data-surface="portal"].dark[data-palette="celadon"] {
+  --background: #0d1a17;
+  --card: #132521;
+  --popover: #182e29;
+  --secondary: #172d28;
+  --muted: #142622;
+  --muted-foreground: #96b5ab;
+  --brand: #e3955d;
+  --brand-strong: #f0ae7e;
+  --footer-bg: #081210;
+  --footer-accent: #f0ae7e;
+  --glass-bg: rgba(13, 26, 23, 0.88);
+}
+
+/* 暗房模式 × 威尼斯酒红 */
+[data-surface="portal"][data-mode="dark"][data-palette="burgundy"],
+[data-surface="portal"].dark[data-palette="burgundy"] {
+  --background: #1a0d12;
+  --card: #26131a;
+  --popover: #301821;
+  --secondary: #2e1720;
+  --muted: #26131b;
+  --muted-foreground: #bf9ca6;
+  --brand: #e0ad61;
+  --brand-strong: #ecc282;
+  --footer-bg: #12080c;
+  --footer-accent: #ecc282;
+  --glass-bg: rgba(26, 13, 18, 0.88);
+}

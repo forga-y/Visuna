@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["./skills"],
+  "mcp": {
+    "servers": {
+      "visuna-rd": {
+        "type": "local",
+        "command": ["npx", "tsx", "server/mcp/server.ts"],
+        "enabled": true
+      }
+    }
+  }
+}

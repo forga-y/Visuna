@@ -1,0 +1,384 @@
+/**
+ * Visuna — Luminous Motion (animations.css)
+ * ---------------------------------------------------------------------------
+ * 当代美术馆与暗房摄影动效契约：
+ * - 页面转场：轻盈上浮与光学去模糊同步落位（720ms Expo Out）。
+ * - 滚动揭示（Scroll Choreography）：
+ *   1) [data-reveal] / [data-reveal="rise"]：36px 优雅升起 + 光学去模糊；
+ *   2) [data-reveal="curtain"]：暗房显影幕帘（clip-path 由下向上物理揭幕 + 1.05→1 镜组沉降）；
+ *   3) [data-reveal="line"]：1px 建筑基准线由左至右静谧延展。
+ * - 首屏与双机位：主画幅平滑交叉显影；悬停保持 <= 1.045 缓推；严格尊重 prefers-reduced-motion。
+ */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+
+/* =========================================================================
+   1. 核心关键帧定义 (GPU Compositor Keyframes)
+   ========================================================================= */
+
+@keyframes visuna-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes visuna-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes visuna-hero-image {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+    filter: saturate(0.88) blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: saturate(1) blur(0);
+  }
+}
+
+@keyframes visuna-console-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes visuna-popover-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes visuna-popover-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes visuna-modal-scale {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes visuna-fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes visuna-toast-slide {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* =========================================================================
+   2. 语义化动画工具类 (Semantic Motion Utilities)
+   ========================================================================= */
+
+.anim-page-enter {
+  animation: visuna-fade-up 680ms var(--ease-out-expo) both;
+}
+
+.anim-console-enter {
+  animation: visuna-console-in 320ms var(--ease-out-expo) both;
+}
+
+.anim-rise {
+  animation: visuna-rise 920ms var(--ease-out-expo) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.anim-delay-1 { --delay: 90ms; }
+.anim-delay-2 { --delay: 190ms; }
+.anim-delay-3 { --delay: 300ms; }
+.anim-delay-4 { --delay: 420ms; }
+.anim-delay-5 { --delay: 540ms; }
+
+.anim-hero-image {
+  animation: visuna-hero-image 1250ms var(--ease-out-expo) both;
+}
+
+.anim-popover-down {
+  transform-origin: top right;
+  animation: visuna-popover-down 180ms var(--ease-out-expo) both;
+}
+
+.anim-popover-down-left {
+  transform-origin: top left;
+  animation: visuna-popover-down 180ms var(--ease-out-expo) both;
+}
+
+.anim-popover-up {
+  transform-origin: bottom left;
+  animation: visuna-popover-up 190ms var(--ease-out-expo) both;
+}
+
+.anim-backdrop-in {
+  animation: visuna-fade-only 240ms ease-out both;
+}
+
+.anim-modal-in {
+  animation: visuna-modal-scale 340ms var(--ease-out-expo) both;
+}
+
+.anim-toast-in {
+  animation: visuna-toast-slide 220ms var(--ease-out-expo) both;
+}
+
+.animate-in {
+  animation: visuna-fade-only 200ms var(--ease-out-expo) both;
+}
+
+.animate-in.zoom-in-95 {
+  animation: visuna-modal-scale 240ms var(--ease-out-expo) both;
+}
+
+/* =========================================================================
+   3. 滚动揭示（由 useScrollReveal 给 <html> 加 .reveal-ready）
+   ========================================================================= */
+
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  filter: blur(5px);
+  transition:
+    opacity 920ms var(--ease-out-expo),
+    transform 920ms var(--ease-out-expo),
+    filter 920ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* 暗房显影幕帘揭幕：未揭示前保持完整包围盒（避免 clip-path 裁成 0px 导致 IntersectionObserver 永不触发） */
+@keyframes visuna-curtain-reveal {
+  from {
+    opacity: 0.12;
+    transform: translate3d(0, 18px, 0) scale(1.045);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+html.reveal-ready [data-reveal="curtain"] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  filter: none;
+  clip-path: none;
+  transition: none;
+  will-change: clip-path, transform, opacity;
+}
+
+html.reveal-ready [data-reveal="curtain"].is-revealed {
+  animation: visuna-curtain-reveal 980ms var(--ease-out-expo) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* 建筑基准发丝线自左向右平滑绘入：未揭示前保持 full width 以便正常相交检测 */
+@keyframes visuna-line-draw {
+  from {
+    opacity: 0.25;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+html.reveal-ready [data-reveal="line"] {
+  opacity: 0;
+  filter: none;
+  transform: none;
+  transform-origin: left center;
+  transition: none;
+  will-change: transform, opacity;
+}
+
+html.reveal-ready [data-reveal="line"].is-revealed {
+  animation: visuna-line-draw 860ms var(--ease-out-expo) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* 初次挂载的网格：错峰入场 */
+.anim-stagger-grid {
+  --stagger-step: 75ms;
+}
+
+.anim-stagger-grid > * {
+  animation: visuna-fade-up 740ms var(--ease-out-expo) both;
+}
+
+.anim-stagger-grid > *:nth-child(1) { animation-delay: 0ms; }
+.anim-stagger-grid > *:nth-child(2) { animation-delay: 75ms; }
+.anim-stagger-grid > *:nth-child(3) { animation-delay: 150ms; }
+.anim-stagger-grid > *:nth-child(4) { animation-delay: 225ms; }
+.anim-stagger-grid > *:nth-child(5) { animation-delay: 300ms; }
+.anim-stagger-grid > *:nth-child(6) { animation-delay: 375ms; }
+.anim-stagger-grid > *:nth-child(n + 7) { animation-delay: 450ms; }
+
+/* =========================================================================
+   4. 影像缩放 / 视差 / 按压反馈
+   ========================================================================= */
+
+/* 图片 hover 轻缩放：上限 1.045，慢速光学缓动 */
+.anim-lens-zoom {
+  will-change: transform;
+  transition: transform 950ms var(--ease-optical);
+}
+
+.group:hover .anim-lens-zoom,
+.group:focus-within .anim-lens-zoom {
+  transform: scale(1.042);
+}
+
+/* 指针视差：React 写入 --parallax-x / --parallax-y（-1 ~ 1） */
+.fx-parallax-media {
+  transform: translate3d(
+      calc(var(--parallax-x, 0) * 10px),
+      calc(var(--parallax-y, 0) * 8px),
+      0
+    )
+    scale(1.045);
+  transition: transform 900ms var(--ease-optical);
+  will-change: transform;
+}
+
+.anim-press {
+  transition:
+    transform 180ms var(--ease-out-expo),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 260ms ease,
+    opacity 200ms ease;
+}
+
+.anim-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.anim-developing-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========================================================================
+   5. 无障碍动效降级保护 (Reduced Motion Accessibility)
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .anim-page-enter,
+  .anim-console-enter,
+  .anim-rise,
+  .anim-stagger-grid > *,
+  .anim-hero-image {
+    animation: visuna-fade-only 120ms ease both !important;
+    animation-delay: 0ms !important;
+    filter: none !important;
+  }
+
+  html.reveal-ready [data-reveal],
+  html.reveal-ready [data-reveal="curtain"],
+  html.reveal-ready [data-reveal="line"],
+  html.reveal-ready [data-reveal="curtain"].is-revealed,
+  html.reveal-ready [data-reveal="line"].is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .anim-popover-down,
+  .anim-popover-down-left,
+  .anim-popover-up,
+  .anim-backdrop-in,
+  .anim-modal-in,
+  .anim-toast-in,
+  .animate-in,
+  .animate-in.zoom-in-95 {
+    animation: none !important;
+  }
+
+  .anim-lens-zoom,
+  .anim-press,
+  .fx-card-interactive,
+  .fx-parallax-media {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .group:hover .anim-lens-zoom,
+  .group:focus-within .anim-lens-zoom,
+  .anim-press:active:not(:disabled),
+  .fx-card-interactive:hover,
+  .fx-card-interactive:active {
+    transform: none !important;
+  }
+}

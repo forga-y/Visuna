@@ -1,0 +1,285 @@
+/**
+ * Visuna — Atelier Workbench Admin Theme Scope (admin.css)
+ * ---------------------------------------------------------------------------
+ * 作用域：[data-surface="admin"]（管理后台、样册编排、主题预研、试验场、审计等工坊视图）。
+ * 与 Portal 展厅共享三大设计师色系 Token（cyanotype / celadon / burgundy），
+ * 但保持独立的明室/暗房光线偏好（visuna_admin_mode_v1）与高密度作业对比度。
+ *
+ * - 默认主色系 [cyanotype]：典藏矿纸画布 (#F3F5F8) + 纯白工单面 (#FFFFFF)
+ *   + 普鲁士午夜墨蓝侧栏 (#0F2038) + 普鲁士蓝主按钮 (#1A3459) + 朱砂印泥焦点 (#C23B22)
+ * - 可选色系 [celadon]：宋瓷松烟青 (#21423B) × 琥珀赭石 (#B86228) × 雾青纸面 (#F2F5F3)
+ * - 可选色系 [burgundy]：威尼斯酒红 (#521F2E) × 古铜金赭 (#A8732A) × 蔷薇棉灰 (#F7F3F2)
+ */
+
+[data-surface="admin"] {
+  color-scheme: light;
+
+  /* 1. Canvas & Single-Elevation Surfaces — Archival Mineral Paper */
+  --background: #f3f5f8;
+  --foreground: #14243c;
+  --card: #ffffff;
+  --card-foreground: #14243c;
+  --popover: #ffffff;
+  --popover-foreground: #14243c;
+
+  /* 2. Signature Designer Ink & Signal Accent */
+  --primary: #1a3459;
+  --primary-foreground: #f8fafc;
+  --primary-hover: #10233e;
+  --brand: #c23b22;
+  --brand-strong: #a32c16;
+
+  /* 3. Secondary / Mineral Tonal Plinths */
+  --secondary: #e7edf3;
+  --secondary-foreground: #14243c;
+  --secondary-hover: #dce5ee;
+  --muted: #eaf0f5;
+  --muted-foreground: #4c627e;
+  --accent: #e7edf3;
+  --accent-foreground: #14243c;
+
+  /* 4. Semantic States (WCAG AA+) */
+  --destructive: #ad2a20;
+  --destructive-foreground: #ffffff;
+  --success: #2a664e;
+  --success-foreground: #ffffff;
+  --warning: #99601d;
+  --warning-foreground: #ffffff;
+
+  /* 5. Indigo-Tinted Architectural Hairlines */
+  --border: rgba(20, 36, 60, 0.13);
+  --border-subtle: rgba(20, 36, 60, 0.065);
+  --input: #fbfcfe;
+  --ring: #1a3459;
+  --focus-ring: #c23b22;
+  --radius: 0.125rem;
+
+  /* 6. Flat Chrome */
+  --glass-bg: rgba(243, 245, 248, 0.92);
+  --glass-bg-strong: #f3f5f8;
+  --glass-border: rgba(20, 36, 60, 0.13);
+  --glass-stroke: rgba(20, 36, 60, 0.13);
+  --glass-highlight: rgba(255, 255, 255, 0);
+
+  /* 7. Midnight Prussian Ink Rail Sidebar */
+  --sidebar-bg: #0f2038;
+  --sidebar-fg: #f0f4f9;
+  --sidebar-muted: #93a9c5;
+  --sidebar-line: rgba(235, 242, 250, 0.11);
+  --sidebar-hover: rgba(235, 242, 250, 0.065);
+  --sidebar-active: rgba(235, 242, 250, 0.11);
+  --sidebar-accent: #e87255;
+
+  /* 8. Restraint Elevation */
+  --shadow-soft: 0 1px 2px rgba(15, 32, 56, 0.04);
+  --shadow-card: 0 1px 2px rgba(15, 32, 56, 0.04), 0 12px 30px -26px rgba(15, 32, 56, 0.22);
+  --shadow-card-hover: 0 12px 30px -18px rgba(15, 32, 56, 0.22);
+  --shadow-hero: none;
+  --shadow-overlay: 0 18px 48px -20px rgba(15, 32, 56, 0.28), 0 2px 6px rgba(15, 32, 56, 0.06);
+  --shadow-modal: 0 30px 84px -26px rgba(12, 24, 42, 0.38);
+
+  /* 9. Overlays & Selection */
+  --badge-glow: rgba(194, 59, 34, 0.16);
+  --selection-bg: #1a3459;
+  --selection-text: #ffffff;
+  --on-media: #ffffff;
+  --on-media-muted: rgba(255, 255, 255, 0.74);
+  --scrim: #0b1626;
+}
+
+/* =========================================================================
+   工坊色系 B：[celadon] 宋瓷天青与琥珀赭石
+   ========================================================================= */
+[data-surface="admin"][data-palette="celadon"] {
+  --background: #f2f5f3;
+  --foreground: #182c27;
+  --card: #fdfefd;
+  --card-foreground: #182c27;
+  --popover: #fdfefd;
+  --popover-foreground: #182c27;
+
+  --primary: #21423b;
+  --primary-foreground: #f6f9f7;
+  --primary-hover: #162e29;
+  --brand: #b86228;
+  --brand-strong: #924b1c;
+
+  --secondary: #e3ede7;
+  --secondary-foreground: #182c27;
+  --secondary-hover: #d7e4dc;
+  --muted: #e7f0eb;
+  --muted-foreground: #486259;
+  --accent: #e3ede7;
+  --accent-foreground: #182c27;
+
+  --border: rgba(24, 44, 39, 0.13);
+  --border-subtle: rgba(24, 44, 39, 0.065);
+  --input: #fbfdfb;
+  --ring: #21423b;
+  --focus-ring: #b86228;
+  --glass-bg: rgba(242, 245, 243, 0.92);
+  --glass-bg-strong: #f2f5f3;
+
+  --sidebar-bg: #112621;
+  --sidebar-fg: #eef5f1;
+  --sidebar-muted: #93b0a6;
+  --sidebar-line: rgba(232, 243, 237, 0.11);
+  --sidebar-hover: rgba(232, 243, 237, 0.065);
+  --sidebar-active: rgba(232, 243, 237, 0.11);
+  --sidebar-accent: #e3955d;
+
+  --selection-bg: #21423b;
+  --scrim: #0b1a16;
+}
+
+/* =========================================================================
+   工坊色系 C：[burgundy] 威尼斯酒红与古铜金赭
+   ========================================================================= */
+[data-surface="admin"][data-palette="burgundy"] {
+  --background: #f7f3f2;
+  --foreground: #2e1720;
+  --card: #fffdfd;
+  --card-foreground: #2e1720;
+  --popover: #fffdfd;
+  --popover-foreground: #2e1720;
+
+  --primary: #521f2e;
+  --primary-foreground: #fcf8f7;
+  --primary-hover: #3b1521;
+  --brand: #a8732a;
+  --brand-strong: #855719;
+
+  --secondary: #efe5e3;
+  --secondary-foreground: #2e1720;
+  --secondary-hover: #e5d7d4;
+  --muted: #f2eae8;
+  --muted-foreground: #6b4e57;
+  --accent: #efe5e3;
+  --accent-foreground: #2e1720;
+
+  --border: rgba(46, 23, 32, 0.13);
+  --border-subtle: rgba(46, 23, 32, 0.065);
+  --input: #fffbfb;
+  --ring: #521f2e;
+  --focus-ring: #a8732a;
+  --glass-bg: rgba(247, 243, 242, 0.92);
+  --glass-bg-strong: #f7f3f2;
+
+  --sidebar-bg: #261018;
+  --sidebar-fg: #f8f0ee;
+  --sidebar-muted: #b997a1;
+  --sidebar-line: rgba(248, 236, 233, 0.11);
+  --sidebar-hover: rgba(248, 236, 233, 0.065);
+  --sidebar-active: rgba(248, 236, 233, 0.11);
+  --sidebar-accent: #e0ad61;
+
+  --selection-bg: #521f2e;
+  --scrim: #1a0a10;
+}
+
+/* =========================================================================
+   暗房模式：Prussian Cyanotype Darkroom（普鲁士蓝夜暗房）
+   ========================================================================= */
+[data-surface="admin"].dark,
+[data-surface="admin"][data-mode="dark"] {
+  color-scheme: dark;
+
+  --background: #0b1422;
+  --foreground: #edf2f7;
+  --card: #111f34;
+  --card-foreground: #edf2f7;
+  --popover: #16263f;
+  --popover-foreground: #edf2f7;
+
+  --primary: #ede3cf;
+  --primary-foreground: #0f1f36;
+  --primary-hover: #dfd2b8;
+  --brand: #e87255;
+  --brand-strong: #f49178;
+
+  --secondary: #172944;
+  --secondary-foreground: #edf2f7;
+  --secondary-hover: #1f3557;
+  --muted: #13233a;
+  --muted-foreground: #93a8c4;
+  --accent: #1b2f4d;
+  --accent-foreground: #edf2f7;
+
+  --destructive: #f08076;
+  --destructive-foreground: #0b1422;
+  --success: #6ec495;
+  --success-foreground: #0b1422;
+  --warning: #e6b86a;
+  --warning-foreground: #0b1422;
+
+  --border: rgba(237, 242, 247, 0.13);
+  --border-subtle: rgba(237, 242, 247, 0.07);
+  --input: #0e1a2c;
+  --ring: #ede3cf;
+  --focus-ring: #f49178;
+  --radius: 0.125rem;
+
+  --glass-bg: rgba(11, 20, 34, 0.9);
+  --glass-bg-strong: #0b1422;
+  --glass-border: rgba(237, 242, 247, 0.13);
+  --glass-stroke: rgba(237, 242, 247, 0.13);
+  --glass-highlight: rgba(255, 255, 255, 0);
+
+  --sidebar-bg: #080f1b;
+  --sidebar-fg: #edf2f7;
+  --sidebar-muted: #8da3bf;
+  --sidebar-line: rgba(237, 242, 247, 0.09);
+  --sidebar-hover: rgba(237, 242, 247, 0.06);
+  --sidebar-active: rgba(237, 242, 247, 0.1);
+  --sidebar-accent: #f49178;
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.42);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.36);
+  --shadow-card-hover: 0 14px 36px -20px rgba(0, 0, 0, 0.8);
+  --shadow-hero: none;
+  --shadow-overlay: 0 22px 58px -20px rgba(0, 0, 0, 0.84), 0 2px 6px rgba(0, 0, 0, 0.42);
+  --shadow-modal: 0 32px 92px -28px rgba(0, 0, 0, 0.92);
+
+  --badge-glow: rgba(232, 114, 85, 0.22);
+  --selection-bg: #ede3cf;
+  --selection-text: #0b1422;
+  --on-media: #ffffff;
+  --on-media-muted: rgba(255, 255, 255, 0.72);
+  --scrim: #050a12;
+}
+
+/* 暗房模式 × 宋瓷天青 */
+[data-surface="admin"][data-mode="dark"][data-palette="celadon"],
+[data-surface="admin"].dark[data-palette="celadon"] {
+  --background: #0c1815;
+  --card: #122420;
+  --popover: #172e29;
+  --secondary: #172d28;
+  --secondary-hover: #1e3832;
+  --muted: #132622;
+  --muted-foreground: #94b3a9;
+  --input: #0e1d19;
+  --brand: #e3955d;
+  --brand-strong: #f0ae7e;
+  --glass-bg: rgba(12, 24, 21, 0.9);
+  --sidebar-bg: #08110e;
+  --sidebar-accent: #f0ae7e;
+}
+
+/* 暗房模式 × 威尼斯酒红 */
+[data-surface="admin"][data-mode="dark"][data-palette="burgundy"],
+[data-surface="admin"].dark[data-palette="burgundy"] {
+  --background: #170b10;
+  --card: #241219;
+  --popover: #2e1720;
+  --secondary: #2d1720;
+  --secondary-hover: #381e28;
+  --muted: #24121a;
+  --muted-foreground: #be9ba5;
+  --input: #1c0e14;
+  --brand: #e0ad61;
+  --brand-strong: #ecc282;
+  --glass-bg: rgba(23, 11, 16, 0.9);
+  --sidebar-bg: #11070b;
+  --sidebar-accent: #ecc282;
+}

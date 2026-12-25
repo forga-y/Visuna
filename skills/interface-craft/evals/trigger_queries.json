@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Use Interface Craft in audit mode to review why our settings page and top bar still feel cheap and cobbled together. Do not edit code yet.",
+    "should_trigger": true,
+    "rationale": "Explicit read-only audit request diagnosing cheapness, border clutter, and shell issues."
+  },
+  {
+    "query": "这个设置页到处是白底框、重复提示和灰色禁用按钮，顶栏还有多余的小药丸，帮我重构得更克制专业一点。",
+    "should_trigger": true,
+    "rationale": "Typical anti-cheapness UI improvement request for a Workbench surface."
+  },
+  {
+    "query": "Design a clean first-run dashboard and onboarding flow for our SaaS product, including loading, empty, and error states.",
+    "should_trigger": true,
+    "rationale": "Greenfield UI/UX design and state planning task."
+  },
+  {
+    "query": "我们浏览器扩展 Popup 和官网定价页风格太乱了，帮我统一规划语义颜色角色和交互状态，不要用渐变和模糊掩盖问题。",
+    "should_trigger": true,
+    "rationale": "Cross-surface utility and portal design-system alignment request."
+  },
+  {
+    "query": "Verify the redesigned checkout page across desktop and mobile widths, keyboard navigation, and dark mode.",
+    "should_trigger": true,
+    "rationale": "Post-design experience verification request."
+  },
+  {
+    "query": "顶部标签栏挤成一团，空间切换和设置到处重复出现，目录侧栏也不能拖拽缩放和过窄自动折叠，帮我按现代工作台体验优化。",
+    "should_trigger": true,
+    "rationale": "Spatial shell restructuring, avatar hub consolidation, three-zone top bar, and drag-resize auto-collapse task."
+  },
+  {
+    "query": "把我们官网主题选择卡这个设计点整理成一张可复用的提示词卡，直接用一段提示词复现真实微缩样张的效果。",
+    "should_trigger": true,
+    "rationale": "Explicit request to capture a reusable design point as a reproducible design prompt card."
+  },
+  {
+    "query": "把侧栏折叠后展开按钮掉到底部的问题沉淀成一个交互设计点提示词，写清何时使用、复现提示词和验收要点。",
+    "should_trigger": true,
+    "rationale": "Explicit pattern capture request producing a prompt-based design point."
+  },
+  {
+    "query": "给这张页面截图写一段可直接复现的设计提示词：顶栏改成单层三段式，文档标签占主宽，低频系统入口收进头像菜单。",
+    "should_trigger": true,
+    "rationale": "Design prompt composition from visual and interaction design points."
+  },
+  {
+    "query": "把后端接口的错误码从 500 改成 422，并补充集成测试。",
+    "should_trigger": false,
+    "rationale": "Backend API change unrelated to UI design, audit, or verification."
+  },
+  {
+    "query": "帮我给按钮加上彩虹流光边框和常驻粒子特效，越炫酷越好。",
+    "should_trigger": false,
+    "rationale": "Explicitly asks for flashy decorative loops contrary to Interface Craft rules."
+  },
+  {
+    "query": "生成一张用于品牌宣传页的抽象艺术插画海报。",
+    "should_trigger": false,
+    "rationale": "Standalone illustration task rather than product interface design or refactoring."
+  },
+  {
+    "query": "把文案里的「待处理」批量替换成「排队中」并更新单元测试。",
+    "should_trigger": false,
+    "rationale": "Isolated single-word copy replacement without layout or UX scope."
+  },
+  {
+    "query": "帮我修复这个 TypeScript 类型错误并补单元测试。",
+    "should_trigger": false,
+    "rationale": "Code-level defect fix unrelated to interface design points."
+  },
+  {
+    "query": "用 React 和 Tailwind 实现一个下拉选择组件，处理受控状态和焦点管理。",
+    "should_trigger": false,
+    "rationale": "Implementation and framework task outside the prompt-first design scope."
+  },
+  {
+    "query": "帮我设计数据库表结构和索引，并写迁移脚本。",
+    "should_trigger": false,
+    "rationale": "Database and backend engineering task unrelated to UI/UX design."
+  }
+]

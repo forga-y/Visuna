@@ -1,0 +1,571 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "$description": "Visuna — Aperture / Monochrome Gallery visual tokens v0.4: neutral gallery canvas (#f4f4f1) + white card + ink black + vermilion signal (#e04324), graphite darkroom (#0d0d0d) + #ff5a36 signal; flat surfaces, 2px architectural radii, bold sans display typography, no gradients/blur/pill chrome. DTCG 2025.10 compatible; wired to src/styles/themes/portal.css, src/styles/themes/admin.css and src/index.css.",
+  "color": {
+    "$type": "color",
+    "gallery": {
+      "0": {
+        "$value": { "colorSpace": "srgb", "components": [0.9569, 0.9569, 0.9451], "hex": "#F4F4F1" },
+        "$description": "Gallery Light canvas; neutral off-white, flat, no gradients or grain."
+      }
+    },
+    "paper": {
+      "0": {
+        "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#FFFFFF" },
+        "$description": "Pure white card and popover surface."
+      }
+    },
+    "mist": {
+      "0": {
+        "$value": { "colorSpace": "srgb", "components": [0.9373, 0.9373, 0.9216], "hex": "#EFEFEB" },
+        "$description": "Muted surface."
+      },
+      "1": {
+        "$value": { "colorSpace": "srgb", "components": [0.9255, 0.9255, 0.9059], "hex": "#ECECE7" },
+        "$description": "Secondary surface and selected neutral ground."
+      },
+      "2": {
+        "$value": { "colorSpace": "srgb", "components": [0.8824, 0.8824, 0.8549], "hex": "#E1E1DA" },
+        "$description": "Secondary hover."
+      }
+    },
+    "ink": {
+      "0": {
+        "$value": { "colorSpace": "srgb", "components": [0.0667, 0.0667, 0.0627], "hex": "#111110" },
+        "$description": "Ink black; primary text and primary action."
+      },
+      "1": {
+        "$value": { "colorSpace": "srgb", "components": [0.1725, 0.1725, 0.1569], "hex": "#2C2C28" },
+        "$description": "Primary hover."
+      }
+    },
+    "stone": {
+      "0": {
+        "$value": { "colorSpace": "srgb", "components": [0.4196, 0.4196, 0.3922], "hex": "#6B6B64" },
+        "$description": "Secondary text; AA on paper."
+      }
+    },
+    "line": {
+      "0": {
+        "$value": { "colorSpace": "srgb", "components": [0.8627, 0.8627, 0.8392], "hex": "#DCDCD6" },
+        "$description": "Hairline border."
+      },
+      "1": {
+        "$value": { "colorSpace": "srgb", "components": [0.9137, 0.9137, 0.8941], "hex": "#E9E9E4" },
+        "$description": "Subtle divider."
+      }
+    },
+    "workbench": {
+      "canvas": {
+        "$value": { "colorSpace": "srgb", "components": [0.9569, 0.9569, 0.9490], "hex": "#F4F4F2" },
+        "$description": "Admin Gallery Workbench Light canvas; bright neutral workbench paper."
+      },
+      "muted": {
+        "$value": { "colorSpace": "srgb", "components": [0.9412, 0.9412, 0.9333], "hex": "#F0F0EE" },
+        "$description": "Admin light muted and recessed surface."
+      },
+      "secondary": {
+        "$value": { "colorSpace": "srgb", "components": [0.9294, 0.9294, 0.9216], "hex": "#EDEDEB" },
+        "$description": "Admin light secondary control and selected neutral ground."
+      },
+      "line": {
+        "$value": { "colorSpace": "srgb", "components": [0.8863, 0.8863, 0.8706], "hex": "#E2E2DE" },
+        "$description": "Admin light hairline border on white cards and canvas."
+      },
+      "lineSubtle": {
+        "$value": { "colorSpace": "srgb", "components": [0.9373, 0.9373, 0.9255], "hex": "#EFEFEC" },
+        "$description": "Admin light subtle divider."
+      },
+      "stone": {
+        "$value": { "colorSpace": "srgb", "components": [0.4118, 0.4118, 0.3882], "hex": "#696963" },
+        "$description": "Admin light secondary text; AA on white."
+      }
+    },
+    "vermilion": {
+      "0": {
+        "$value": { "colorSpace": "srgb", "components": [0.8784, 0.2627, 0.1412], "hex": "#E04324" },
+        "$description": "Vermilion signal accent; dots, indices, selection bars, focus."
+      },
+      "1": {
+        "$value": { "colorSpace": "srgb", "components": [0.7490, 0.2039, 0.0941], "hex": "#BF3418" },
+        "$description": "Readable vermilion accent text on light surfaces."
+      },
+      "2": {
+        "$value": { "colorSpace": "srgb", "components": [1, 0.3529, 0.2118], "hex": "#FF5A36" },
+        "$description": "Darkroom signal accent."
+      },
+      "3": {
+        "$value": { "colorSpace": "srgb", "components": [1, 0.4784, 0.3608], "hex": "#FF7A5C" },
+        "$description": "Darkroom readable accent text."
+      }
+    },
+    "graphite": {
+      "0": {
+        "$value": { "colorSpace": "srgb", "components": [0.0510, 0.0510, 0.0510], "hex": "#0D0D0D" },
+        "$description": "Darkroom canvas; neutral graphite."
+      },
+      "1": {
+        "$value": { "colorSpace": "srgb", "components": [0.0784, 0.0784, 0.0784], "hex": "#141414" },
+        "$description": "Darkroom muted surface."
+      },
+      "2": {
+        "$value": { "colorSpace": "srgb", "components": [0.0824, 0.0824, 0.0824], "hex": "#151515" },
+        "$description": "Darkroom input surface."
+      },
+      "3": {
+        "$value": { "colorSpace": "srgb", "components": [0.0863, 0.0863, 0.0863], "hex": "#161616" },
+        "$description": "Darkroom card surface."
+      },
+      "4": {
+        "$value": { "colorSpace": "srgb", "components": [0.1098, 0.1098, 0.1098], "hex": "#1C1C1C" },
+        "$description": "Darkroom popover and modal surface."
+      },
+      "5": {
+        "$value": { "colorSpace": "srgb", "components": [0.1255, 0.1255, 0.1255], "hex": "#202020" },
+        "$description": "Darkroom secondary surface."
+      },
+      "6": {
+        "$value": { "colorSpace": "srgb", "components": [0.1412, 0.1412, 0.1412], "hex": "#242424" },
+        "$description": "Darkroom accent surface."
+      },
+      "7": {
+        "$value": { "colorSpace": "srgb", "components": [0.1686, 0.1686, 0.1686], "hex": "#2B2B2B" },
+        "$description": "Darkroom secondary hover."
+      }
+    },
+    "chalk": {
+      "0": {
+        "$value": { "colorSpace": "srgb", "components": [0.9490, 0.9490, 0.9373], "hex": "#F2F2EF" },
+        "$description": "Darkroom primary text."
+      },
+      "1": {
+        "$value": { "colorSpace": "srgb", "components": [0.6118, 0.6118, 0.5882], "hex": "#9C9C96" },
+        "$description": "Darkroom secondary text."
+      },
+      "2": {
+        "$value": { "colorSpace": "srgb", "components": [0.8471, 0.8471, 0.8235], "hex": "#D8D8D2" },
+        "$description": "Darkroom primary hover."
+      }
+    },
+    "darkline": {
+      "0": {
+        "$value": { "colorSpace": "srgb", "components": [0.1647, 0.1647, 0.1647], "hex": "#2A2A2A" },
+        "$description": "Darkroom hairline border."
+      },
+      "1": {
+        "$value": { "colorSpace": "srgb", "components": [0.1216, 0.1216, 0.1216], "hex": "#1F1F1F" },
+        "$description": "Darkroom subtle divider."
+      }
+    },
+    "success": {
+      "light": {
+        "$value": { "colorSpace": "srgb", "components": [0.2471, 0.4196, 0.3216], "hex": "#3F6B52" },
+        "$description": "Gallery Light success."
+      },
+      "dark": {
+        "$value": { "colorSpace": "srgb", "components": [0.4353, 0.7490, 0.5412], "hex": "#6FBF8A" },
+        "$description": "Darkroom success."
+      }
+    },
+    "warning": {
+      "light": {
+        "$value": { "colorSpace": "srgb", "components": [0.5882, 0.3843, 0.1294], "hex": "#966221" },
+        "$description": "Gallery Light warning."
+      },
+      "dark": {
+        "$value": { "colorSpace": "srgb", "components": [0.8784, 0.7020, 0.4157], "hex": "#E0B36A" },
+        "$description": "Darkroom warning."
+      }
+    },
+    "danger": {
+      "light": {
+        "$value": { "colorSpace": "srgb", "components": [0.7020, 0.1490, 0.1176], "hex": "#B3261E" },
+        "$description": "Gallery Light destructive."
+      },
+      "dark": {
+        "$value": { "colorSpace": "srgb", "components": [0.9412, 0.4784, 0.4471], "hex": "#F07A72" },
+        "$description": "Darkroom destructive."
+      }
+    },
+    "semantic": {
+      "gallery": {
+        "bg": {
+          "canvas": { "$value": "{color.gallery.0}" },
+          "surface": { "$value": "{color.paper.0}" },
+          "subtle": { "$value": "{color.mist.1}" },
+          "muted": { "$value": "{color.mist.0}" },
+          "inverse": { "$value": "{color.ink.0}" }
+        },
+        "text": {
+          "primary": { "$value": "{color.ink.0}" },
+          "secondary": { "$value": "{color.stone.0}" },
+          "inverse": { "$value": "{color.paper.0}" },
+          "accent": { "$value": "{color.vermilion.1}" }
+        },
+        "border": {
+          "hairline": { "$value": "{color.line.0}" },
+          "subtle": { "$value": "{color.line.1}" }
+        },
+        "accent": {
+          "default": { "$value": "{color.vermilion.0}" },
+          "strong": { "$value": "{color.vermilion.1}" }
+        },
+        "action": {
+          "primary": {
+            "bg": { "$value": "{color.ink.0}" },
+            "text": { "$value": "{color.paper.0}" }
+          }
+        },
+        "focus": {
+          "ring": { "$value": "{color.vermilion.1}" }
+        },
+        "state": {
+          "success": { "$value": "{color.success.light}" },
+          "warning": { "$value": "{color.warning.light}" },
+          "danger": { "$value": "{color.danger.light}" }
+        }
+      },
+      "adminLight": {
+        "bg": {
+          "canvas": { "$value": "{color.workbench.canvas}" },
+          "surface": { "$value": "{color.paper.0}" },
+          "subtle": { "$value": "{color.workbench.secondary}" },
+          "muted": { "$value": "{color.workbench.muted}" },
+          "sidebar": { "$value": "{color.ink.0}" },
+          "inverse": { "$value": "{color.ink.0}" }
+        },
+        "text": {
+          "primary": { "$value": "{color.ink.0}" },
+          "secondary": { "$value": "{color.workbench.stone}" },
+          "inverse": { "$value": "{color.paper.0}" },
+          "accent": { "$value": "{color.vermilion.1}" }
+        },
+        "border": {
+          "hairline": { "$value": "{color.workbench.line}" },
+          "subtle": { "$value": "{color.workbench.lineSubtle}" }
+        },
+        "accent": {
+          "default": { "$value": "{color.vermilion.0}" },
+          "strong": { "$value": "{color.vermilion.1}" }
+        },
+        "action": {
+          "primary": {
+            "bg": { "$value": "{color.ink.0}" },
+            "text": { "$value": "{color.paper.0}" }
+          }
+        },
+        "focus": {
+          "ring": { "$value": "{color.vermilion.1}" }
+        },
+        "state": {
+          "success": { "$value": "{color.success.light}" },
+          "warning": { "$value": "{color.warning.light}" },
+          "danger": { "$value": "{color.danger.light}" }
+        }
+      },
+      "darkroom": {
+        "bg": {
+          "canvas": { "$value": "{color.graphite.0}" },
+          "surface": { "$value": "{color.graphite.3}" },
+          "popover": { "$value": "{color.graphite.4}" },
+          "subtle": { "$value": "{color.graphite.5}" },
+          "input": { "$value": "{color.graphite.2}" }
+        },
+        "text": {
+          "primary": { "$value": "{color.chalk.0}" },
+          "secondary": { "$value": "{color.chalk.1}" },
+          "inverse": { "$value": "{color.graphite.0}" },
+          "accent": { "$value": "{color.vermilion.3}" }
+        },
+        "border": {
+          "hairline": { "$value": "{color.darkline.0}" },
+          "subtle": { "$value": "{color.darkline.1}" }
+        },
+        "accent": {
+          "default": { "$value": "{color.vermilion.2}" },
+          "strong": { "$value": "{color.vermilion.3}" }
+        },
+        "action": {
+          "primary": {
+            "bg": { "$value": "{color.chalk.0}" },
+            "text": { "$value": "{color.graphite.0}" }
+          }
+        },
+        "focus": {
+          "ring": { "$value": "{color.vermilion.3}" }
+        },
+        "state": {
+          "success": { "$value": "{color.success.dark}" },
+          "warning": { "$value": "{color.warning.dark}" },
+          "danger": { "$value": "{color.danger.dark}" }
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": ["Instrument Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+        "$description": "Bold modern sans display + body; no CJK serif. Target Neue Haas Grotesk / Suisse Int'l when budget allows."
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": ["Instrument Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+        "$description": "Body, navigation, forms and admin."
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": ["IBM Plex Mono", "ui-monospace", "monospace"],
+        "$description": "Technical metadata, lens specs and index labels only."
+      }
+    },
+    "size": {
+      "display-1": { "$type": "dimension", "$value": { "value": 4.6, "unit": "rem" } },
+      "display-2": { "$type": "dimension", "$value": { "value": 3.4, "unit": "rem" } },
+      "h1": { "$type": "dimension", "$value": { "value": 2.5, "unit": "rem" } },
+      "h2": { "$type": "dimension", "$value": { "value": 2, "unit": "rem" } },
+      "h3": { "$type": "dimension", "$value": { "value": 1.5, "unit": "rem" } },
+      "h4": { "$type": "dimension", "$value": { "value": 1.25, "unit": "rem" } },
+      "body-lg": { "$type": "dimension", "$value": { "value": 1.125, "unit": "rem" } },
+      "body": { "$type": "dimension", "$value": { "value": 1, "unit": "rem" } },
+      "body-sm": { "$type": "dimension", "$value": { "value": 0.875, "unit": "rem" } },
+      "caption": { "$type": "dimension", "$value": { "value": 0.8125, "unit": "rem" } },
+      "micro": { "$type": "dimension", "$value": { "value": 0.6875, "unit": "rem" } }
+    },
+    "leading": {
+      "display": { "$type": "number", "$value": 1.02 },
+      "heading": { "$type": "number", "$value": 1.1 },
+      "body": { "$type": "number", "$value": 1.65 },
+      "caption": { "$type": "number", "$value": 1.45 }
+    },
+    "tracking": {
+      "display": { "$type": "dimension", "$value": { "value": -0.045, "unit": "em" } },
+      "editorial": { "$type": "dimension", "$value": { "value": -0.035, "unit": "em" } },
+      "caption": { "$type": "dimension", "$value": { "value": 0.12, "unit": "em" } }
+    },
+    "weight": {
+      "regular": { "$type": "fontWeight", "$value": 400 },
+      "medium": { "$type": "fontWeight", "$value": 500 },
+      "semibold": { "$type": "fontWeight", "$value": 600 },
+      "bold": { "$type": "fontWeight", "$value": 700 }
+    }
+  },
+  "space": {
+    "1": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } },
+    "2": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } },
+    "3": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
+    "4": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+    "5": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } },
+    "6": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } },
+    "7": { "$type": "dimension", "$value": { "value": 48, "unit": "px" } },
+    "8": { "$type": "dimension", "$value": { "value": 64, "unit": "px" } },
+    "9": { "$type": "dimension", "$value": { "value": 96, "unit": "px" } },
+    "10": { "$type": "dimension", "$value": { "value": 128, "unit": "px" } },
+    "11": { "$type": "dimension", "$value": { "value": 160, "unit": "px" } },
+    "section": { "$type": "dimension", "$value": { "value": 128, "unit": "px" } }
+  },
+  "radius": {
+    "none": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+    "xs": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } },
+    "sm": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } },
+    "md": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } },
+    "lg": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } },
+    "xl": { "$type": "dimension", "$value": { "value": 6, "unit": "px" } },
+    "2xl": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } },
+    "3xl": { "$type": "dimension", "$value": { "value": 10, "unit": "px" } },
+    "4xl": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
+    "full": { "$type": "dimension", "$value": { "value": 999, "unit": "px" } }
+  },
+  "border": {
+    "hairline": { "$type": "dimension", "$value": { "value": 1, "unit": "px" } },
+    "focus": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } }
+  },
+  "shadow": {
+    "none": { "$type": "string", "$value": "none" },
+    "soft": {
+      "$type": "shadow",
+      "$value": {
+        "color": { "colorSpace": "srgb", "components": [0.0667, 0.0667, 0.0627], "alpha": 0.04, "hex": "#111110" },
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 1, "unit": "px" },
+        "blur": { "value": 2, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      }
+    },
+    "card": {
+      "$type": "shadow",
+      "$value": {
+        "color": { "colorSpace": "srgb", "components": [0.0667, 0.0667, 0.0627], "alpha": 0.04, "hex": "#111110" },
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 1, "unit": "px" },
+        "blur": { "value": 2, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      }
+    },
+    "cardHover": {
+      "$type": "shadow",
+      "$value": {
+        "color": { "colorSpace": "srgb", "components": [0.0667, 0.0667, 0.0627], "alpha": 0.22, "hex": "#111110" },
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 10, "unit": "px" },
+        "blur": { "value": 28, "unit": "px" },
+        "spread": { "value": -18, "unit": "px" }
+      }
+    },
+    "hero": { "$type": "string", "$value": "none" },
+    "overlay": {
+      "$type": "shadow",
+      "$value": {
+        "color": { "colorSpace": "srgb", "components": [0.0667, 0.0667, 0.0627], "alpha": 0.24, "hex": "#111110" },
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 16, "unit": "px" },
+        "blur": { "value": 44, "unit": "px" },
+        "spread": { "value": -20, "unit": "px" }
+      }
+    },
+    "modal": {
+      "$type": "shadow",
+      "$value": {
+        "color": { "colorSpace": "srgb", "components": [0.0667, 0.0667, 0.0627], "alpha": 0.36, "hex": "#111110" },
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 28, "unit": "px" },
+        "blur": { "value": 80, "unit": "px" },
+        "spread": { "value": -28, "unit": "px" }
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "instant": { "$type": "duration", "$value": { "value": 80, "unit": "ms" } },
+      "fast": { "$type": "duration", "$value": { "value": 180, "unit": "ms" } },
+      "base": { "$type": "duration", "$value": { "value": 260, "unit": "ms" } },
+      "slow": { "$type": "duration", "$value": { "value": 520, "unit": "ms" } },
+      "reveal": { "$type": "duration", "$value": { "value": 820, "unit": "ms" } }
+    },
+    "ease": {
+      "standard": { "$type": "cubicBezier", "$value": [0.2, 0.6, 0.2, 1] },
+      "editorial": { "$type": "cubicBezier", "$value": [0.16, 1, 0.3, 1] },
+      "optical": { "$type": "cubicBezier", "$value": [0.22, 1, 0.36, 1] },
+      "spring": { "$type": "cubicBezier", "$value": [0.34, 1.32, 0.64, 1] },
+      "exit": { "$type": "cubicBezier", "$value": [0.4, 0, 1, 1] }
+    },
+    "scale": {
+      "hover": { "$type": "number", "$value": 1.05 }
+    },
+    "distance": {
+      "sm": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } },
+      "md": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+      "lg": { "$type": "dimension", "$value": { "value": 26, "unit": "px" } }
+    }
+  },
+  "layout": {
+    "max": { "$type": "dimension", "$value": { "value": 1320, "unit": "px" } },
+    "content": { "$type": "dimension", "$value": { "value": 1200, "unit": "px" } },
+    "narrow": { "$type": "dimension", "$value": { "value": 720, "unit": "px" } },
+    "gutter": { "$type": "dimension", "$value": { "value": 64, "unit": "px" } },
+    "grid": {
+      "columns": { "$type": "number", "$value": 12 },
+      "gutter": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } }
+    }
+  },
+  "image": {
+    "aspect": {
+      "hero": { "$type": "string", "$value": "16 / 10" },
+      "editorial": { "$type": "string", "$value": "3 / 4" },
+      "portrait": { "$type": "string", "$value": "4 / 5" },
+      "detail": { "$type": "string", "$value": "1 / 1" }
+    },
+    "quality": {
+      "hero": { "$type": "dimension", "$value": { "value": 2400, "unit": "px" } },
+      "card": { "$type": "dimension", "$value": { "value": 1600, "unit": "px" } },
+      "thumb": { "$type": "dimension", "$value": { "value": 800, "unit": "px" } }
+    },
+    "crop": {
+      "faceSafe": { "$type": "number", "$value": 0.08 }
+    },
+    "grade": {
+      "temperature": { "$type": "number", "$value": 0 },
+      "saturation": { "$type": "number", "$value": -0.1 },
+      "blackLift": { "$type": "number", "$value": 0.02 }
+    },
+    "grain": {
+      "opacity": { "$type": "number", "$value": 0 }
+    },
+    "story": {
+      "count": { "$type": "number", "$value": 5 }
+    },
+    "season": {
+      "faces": { "$type": "number", "$value": 4 },
+      "heroes": { "$type": "number", "$value": 16 }
+    }
+  },
+  "component": {
+    "header": {
+      "height": { "$type": "dimension", "$value": { "value": 64, "unit": "px" } }
+    },
+    "button": {
+      "height-sm": { "$type": "dimension", "$value": { "value": 36, "unit": "px" } },
+      "height-md": { "$type": "dimension", "$value": { "value": 40, "unit": "px" } },
+      "height-lg": { "$type": "dimension", "$value": { "value": 48, "unit": "px" } },
+      "paddingX": { "$type": "dimension", "$value": { "value": 20, "unit": "px" } },
+      "radius": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } }
+    },
+    "input": {
+      "height": { "$type": "dimension", "$value": { "value": 44, "unit": "px" } },
+      "radius": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } }
+    },
+    "modal": {
+      "maxWidth": { "$type": "dimension", "$value": { "value": 1024, "unit": "px" } },
+      "radius": { "$type": "dimension", "$value": { "value": 6, "unit": "px" } }
+    },
+    "overlay": {
+      "radius": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } }
+    },
+    "sidebar": {
+      "width": { "$type": "dimension", "$value": { "value": 256, "unit": "px" } },
+      "collapsed": { "$type": "dimension", "$value": { "value": 64, "unit": "px" } }
+    },
+    "table": {
+      "row": { "$type": "dimension", "$value": { "value": 52, "unit": "px" } }
+    },
+    "lookbook": {
+      "gridColumns": {
+        "base": { "$type": "number", "$value": 2 },
+        "md": { "$type": "number", "$value": 3 },
+        "xl": { "$type": "number", "$value": 4 }
+      },
+      "coverAspect": { "$type": "string", "$value": "3 / 4" },
+      "detailMainMax": { "$type": "dimension", "$value": { "value": 500, "unit": "px" } },
+      "homeLimit": { "$type": "number", "$value": 4 },
+      "pageSize": { "$type": "number", "$value": 12 }
+    },
+    "portal": {
+      "headerTitleMax": { "$type": "dimension", "$value": { "value": 44, "unit": "px" } },
+      "characterGridMaxColumns": { "$type": "number", "$value": 4 },
+      "studioSteps": { "$type": "number", "$value": 3 },
+      "deliveryGalleryMobileColumns": { "$type": "number", "$value": 2 },
+      "deliveryGalleryDesktopColumns": { "$type": "number", "$value": 3 },
+      "defaultMode": { "$type": "string", "$value": "light" }
+    },
+    "admin": {
+      "headerBreakpoint": { "$type": "string", "$value": "xl (1280px)" },
+      "statStripMobileColumns": { "$type": "number", "$value": 2 },
+      "statStripDesktopColumns": { "$type": "number", "$value": 4 },
+      "directoryMobileMaxHeight": { "$type": "dimension", "$value": { "value": 300, "unit": "px" } },
+      "workbenchDirectoryWidth": { "$type": "dimension", "$value": { "value": 320, "unit": "px" } },
+      "workbenchSplitBreakpoint": { "$type": "string", "$value": "xl (1280px)" },
+      "channelActionHeight": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } },
+      "llmLogPageSize": { "$type": "number", "$value": 10 },
+      "llmLogMobileTableMinWidth": { "$type": "dimension", "$value": { "value": 1120, "unit": "px" } },
+      "defaultMode": { "$type": "string", "$value": "light" },
+      "themeScopes": { "$type": "string", "$value": "portal | admin" }
+    }
+  },
+  "theme": {
+    "scopes": { "$type": "string", "$value": "portal | admin", "$description": "HTML data-surface values; each scope owns independent light/dark token maps." },
+    "modes": { "$type": "string", "$value": "light | dark | system", "$description": "Per-scope appearance preference; system resolves via prefers-color-scheme." },
+    "defaultMode": { "$type": "string", "$value": "light", "$description": "Default preference for both Portal and Admin scopes." },
+    "storageKeys": { "$type": "string", "$value": "visuna_portal_mode_v1 | visuna_admin_mode_v1", "$description": "Independent per-scope localStorage keys; legacy visuna_lighting_mode_v1 migrates into Portal." }
+  }
+}

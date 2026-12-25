@@ -1,0 +1,8 @@
+{
+  "name": "Visuna — AI Photography Inspiration & Creative Assets",
+  "description": "面向中文与全球创作者的高级AI摄影视觉灵感与资产平台。严格分离管理员探索生产与用户创意组合工作空间，提供虚拟角色、影集系列、提示词工坊与独立影像资产管理。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
